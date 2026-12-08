@@ -5,7 +5,6 @@
 //   ministries, governingBody, specialServices   (one document per item)
 //   users          (sign-up requests; status "pending" = waiting for approval)
 import "server-only";
-import { AggregateField } from "firebase-admin/firestore";
 import { adminDb } from "@/lib/firebase/admin";
 import { CATEGORIES } from "@/lib/data";
 
@@ -23,33 +22,21 @@ async function safe(fn, fallback) {
   }
 }
 
-export async function getCentralStats() {
-  const temples = adminDb.collection("temples");
+const num = (v) => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
-  const [totals, categories, ministries, governing, special, pending] = await Promise.all([
+export async function getCentralStats() {
+  const [temples, ministries, governing, special, pending] = await Promise.all([
+    // One read of the few fields we need. Adding them up here (instead of a Firestore
+    // "sum" query) means no extra index has to be created in the Firebase console.
     safe(
       async () =>
         (
-          await temples
-            .aggregate({
-              count: AggregateField.count(),
-              residents: AggregateField.sum("residents"),
-              devotees: AggregateField.sum("dailyDevotees"),
-              budget: AggregateField.sum("annualBudget"),
-            })
+          await adminDb
+            .collection("temples")
+            .select("category", "residents", "dailyDevotees", "annualBudget")
             .get()
-        ).data(),
-      { count: 0, residents: 0, devotees: 0, budget: 0 }
-    ),
-    safe(
-      () =>
-        Promise.all(
-          CATEGORIES.map(async (name) => ({
-            name,
-            count: await count(temples.where("category", "==", name)),
-          }))
-        ),
-      CATEGORIES.map((name) => ({ name, count: 0 }))
+        ).docs.map((d) => d.data()),
+      []
     ),
     safe(() => count(adminDb.collection("ministries")), 0),
     safe(() => count(adminDb.collection("governingBody")), 0),
@@ -59,12 +46,15 @@ export async function getCentralStats() {
 
   return {
     temples: {
-      count: totals.count ?? 0,
-      residents: totals.residents ?? 0,
-      devotees: totals.devotees ?? 0,
-      budget: totals.budget ?? 0,
+      count: temples.length,
+      residents: temples.reduce((sum, t) => sum + num(t.residents), 0),
+      devotees: temples.reduce((sum, t) => sum + num(t.dailyDevotees), 0),
+      budget: temples.reduce((sum, t) => sum + num(t.annualBudget), 0),
     },
-    categories,
+    categories: CATEGORIES.map((name) => ({
+      name,
+      count: temples.filter((t) => t.category === name).length,
+    })),
     ministries,
     governing,
     special,
