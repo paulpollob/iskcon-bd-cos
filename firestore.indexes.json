@@ -1,0 +1,23 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "templates",
+      "queryScope": "COLLECTION_GROUP",
+      "fields": [
+        {
+          "fieldPath": "annualBudget",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "dailyDevotees",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "residents",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
