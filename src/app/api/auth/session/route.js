@@ -55,7 +55,11 @@ export async function POST(request) {
       maxAge: SESSION_MAX_AGE_MS / 1000,
     });
     return response;
-  } catch {
+  } catch (err) {
+    if (err?.code === "firebase-admin/missing-config") {
+      console.error("auth/session: Firebase Admin configuration is missing", err.message);
+      return NextResponse.json({ error: "server-configuration-error" }, { status: 500 });
+    }
     return NextResponse.json({ error: "invalid-token" }, { status: 401 });
   }
 }
