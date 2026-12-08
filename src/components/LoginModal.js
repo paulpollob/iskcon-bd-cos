@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { LogIn, UserPlus } from "lucide-react";
-import { auth } from "@/lib/firebase/client";
+import { getFirebaseAuth } from "@/lib/firebase/client";
 import { ROLE_LABELS, SIGNUP_ROLE_VALUES } from "@/lib/auth/constants";
 import { ROLE_META } from "./roleMeta";
 
@@ -33,6 +33,9 @@ function errorText(code, field) {
       return "অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
     case "auth/network-request-failed":
       return "ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+    case "auth/invalid-api-key":
+    case "firebase/client-missing-config":
+      return "লগইন সেবা সঠিকভাবে কনফিগার করা হয়নি। প্রশাসকের সাথে যোগাযোগ করুন।";
     case "pending-approval":
       return "আপনার অ্যাকাউন্ট এখনো সেন্ট্রাল অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে।";
     case "rejected":
@@ -77,6 +80,7 @@ export default function LoginModal() {
     setMessage(null);
 
     try {
+      const auth = getFirebaseAuth();
       // 1. Sign in with Firebase in the browser
       const cred = await signInWithEmailAndPassword(
         auth,
