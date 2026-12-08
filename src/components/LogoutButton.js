@@ -15,7 +15,7 @@ export default function LogoutButton() {
     <button
       type="button"
       onClick={logout}
-      className="rounded-md border border-(--line) px-3 py-1.5 text-sm font-medium hover:bg-white"
+      className="rounded-md border border-[var(--line)] px-3 py-1.5 text-sm font-medium hover:bg-white"
     >
       লগআউট
     </button>

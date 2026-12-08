@@ -17,11 +17,11 @@ const pubs = [
   { label: "VedaBase গ্রন্থ", href: "https://vedabase.io" },
 ];
 
-const linkCls = "hover:text-(--saffron)";
+const linkCls = "hover:text-[var(--saffron)]";
 
 export default function Footer() {
   return (
-    <footer className="bg-(--ink) text-white/85">
+    <footer className="bg-[var(--ink)] text-white/85">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
           <div className="flex items-center gap-3">

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { FieldValue } from "firebase-admin/firestore";
 import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { SIGNUP_ROLE_VALUES } from "@/lib/auth/constants";
+import { ROLE_LABELS, SIGNUP_ROLE_VALUES } from "@/lib/auth/constants";
+import { logActivity } from "@/lib/central/activity";
 
 const schema = z.object({
   role: z.enum(SIGNUP_ROLE_VALUES),
@@ -77,6 +78,14 @@ export async function POST(request) {
         status: "pending",
         createdAt: FieldValue.serverTimestamp(),
       });
+    });
+
+    await logActivity({
+      type: "signup",
+      actorUid: user.uid,
+      actorName: fullName,
+      actorRole: role,
+      detail: `${ROLE_LABELS[role]} হিসেবে সাইন আপের আবেদন`,
     });
 
     return NextResponse.json({ ok: true }, { status: 201 });

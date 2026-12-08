@@ -5,26 +5,14 @@
 //   threads/{threadId}/messages/{id}    { text, senderUid, senderName, senderRole, createdAt }
 // Thread ids: group-temples | group-ministries | group-governing | dm-<user uid>
 import "server-only";
-import { cookies } from "next/headers";
 import { Timestamp } from "firebase-admin/firestore";
-import { adminAuth, adminDb } from "@/lib/firebase/admin";
-import { SESSION_COOKIE } from "@/lib/auth/constants";
+import { adminDb } from "@/lib/firebase/admin";
 import { GROUPS, MAX_MESSAGE_LENGTH, dmThreadId } from "./inbox-config";
 
 const threads = () => adminDb.collection("threads");
 
-// Used by the API routes: returns the Central Admin or null
-export async function getCentralSession() {
-  const cookie = (await cookies()).get(SESSION_COOKIE)?.value;
-  if (!cookie) return null;
-  try {
-    const decoded = await adminAuth.verifySessionCookie(cookie, true);
-    if (decoded.role !== "central") return null;
-    return { uid: decoded.uid, email: decoded.email ?? "", name: decoded.name ?? "" };
-  } catch {
-    return null;
-  }
-}
+// The Central Admin check lives in guard.js (shared with the approvals API)
+export { getCentralSession } from "./guard";
 
 // Is this a real conversation? Returns { type, title, uid? } or null
 export async function resolveThread(threadId) {

@@ -114,21 +114,17 @@ export default function LoginModal() {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form));
-    // console.log("Signup data:", data);
-    // console.log(data);
 
     setLoading(true);
     setMessage(null);
 
     try {
-      console.log("HK data: ", data, role)
       const res = await fetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, role }),
       });
       const body = await res.json().catch(() => ({}));
-      // console.log("HK response: ", body);
 
       if (!res.ok) {
         setMessage({ type: "error", text: errorText(body.error, body.field) });

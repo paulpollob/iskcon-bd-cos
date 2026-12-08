@@ -5,7 +5,7 @@ import Link from "next/link";
 import { DIVISIONS, CATEGORIES, TEMPLES } from "@/lib/data";
 
 const select =
-  "rounded-md border border-(--line) bg-white px-3 py-2 text-base";
+  "rounded-md border border-[var(--line)] bg-white px-3 py-2 text-base";
 
 const bn = (n) => n.toLocaleString("bn-BD");
 
@@ -31,10 +31,10 @@ export default function TempleDirectory() {
   );
 
   return (
-    <section id="temples" className="border-y border-(--line) bg-white">
+    <section id="temples" className="border-y border-[var(--line)] bg-white">
       <div className="mx-auto max-w-6xl px-4 py-16">
         <h2 className="font-display text-2xl font-bold sm:text-3xl">অধিভুক্ত মন্দির পাবলিক ডিরেক্টরি</h2>
-        <p className="mt-2 text-(--stone)">পাবলিকলি প্রকাশিত মন্দির শাখাগুলোর তালিকা</p>
+        <p className="mt-2 text-[var(--stone)]">পাবলিকলি প্রকাশিত মন্দির শাখাগুলোর তালিকা</p>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <select
@@ -58,14 +58,14 @@ export default function TempleDirectory() {
           </select>
         </div>
 
-        <p className="mt-4 text-sm text-(--stone)" role="status">
+        <p className="mt-4 text-sm text-[var(--stone)]" role="status">
           {bn(rows.length)}টি মন্দির পাওয়া গেছে
         </p>
 
         <div className="mt-2 overflow-x-auto">
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <thead>
-              <tr className="border-b-2 border-(--ink) text-sm">
+              <tr className="border-b-2 border-[var(--ink)] text-sm">
                 <th className="py-3 pr-4 font-semibold">ক্রমিক</th>
                 <th className="py-3 pr-4 font-semibold">মন্দিরের নাম</th>
                 <th className="py-3 pr-4 font-semibold">ক্যাটাগরি</th>
@@ -76,22 +76,22 @@ export default function TempleDirectory() {
             <tbody>
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-(--stone)">
+                  <td colSpan={5} className="py-8 text-center text-[var(--stone)]">
                     কোনো মন্দির পাওয়া যায়নি। ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।
                   </td>
                 </tr>
               ) : (
                 rows.map((t, i) => (
-                  <tr key={t.slug} className="border-b border-(--line) align-top">
+                  <tr key={t.slug} className="border-b border-[var(--line)] align-top">
                     <td className="py-3 pr-4">{bn(i + 1)}</td>
                     <td className="py-3 pr-4 font-medium">{t.name}</td>
                     <td className="py-3 pr-4">{t.category}</td>
                     <td className="py-3 pr-4">
                       {t.division} বিভাগ
-                      <span className="block text-sm text-(--stone)">{t.address}</span>
+                      <span className="block text-sm text-[var(--stone)]">{t.address}</span>
                     </td>
                     <td className="py-3">
-                      <Link href={`/temples/${t.slug}`} className="font-medium text-(--lotus) underline underline-offset-2">
+                      <Link href={`/temples/${t.slug}`} className="font-medium text-[var(--lotus)] underline underline-offset-2">
                         হোমপেজ দেখুন
                       </Link>
                     </td>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { adminAuth } from "@/lib/firebase/admin";
 import { ROLE_VALUES, SESSION_COOKIE, SESSION_MAX_AGE_MS } from "@/lib/auth/constants";
+import { logActivity } from "@/lib/central/activity";
 
 // POST /api/auth/session  { idToken }  ->  sets the session cookie
 export async function POST(request) {
@@ -35,6 +36,14 @@ export async function POST(request) {
 
     const sessionCookie = await adminAuth.createSessionCookie(idToken, {
       expiresIn: SESSION_MAX_AGE_MS,
+    });
+
+    await logActivity({
+      type: "login",
+      actorUid: decoded.uid,
+      actorName: decoded.name || decoded.email || "",
+      actorRole: decoded.role,
+      detail: "সিস্টেমে লগইন",
     });
 
     const response = NextResponse.json({ role: decoded.role });

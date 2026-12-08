@@ -6,7 +6,7 @@ function Row({ hidden = false }) {
       {TICKER_ITEMS.map((t) => (
         <li key={t} className="flex items-center whitespace-nowrap">
           <span className="px-6 font-medium">{t}</span>
-          <span className="h-2 w-2 rotate-45 bg-(--ink)/60" />
+          <span className="h-2 w-2 rotate-45 bg-[var(--ink)]/60" />
         </li>
       ))}
     </ul>
@@ -15,7 +15,7 @@ function Row({ hidden = false }) {
 
 export default function Ticker() {
   return (
-    <div className="ticker overflow-hidden bg-(--saffron) py-2 text-(--ink)" aria-label="উৎসব ঘোষণা">
+    <div className="ticker overflow-hidden bg-[var(--saffron)] py-2 text-[var(--ink)]" aria-label="উৎসব ঘোষণা">
       <div className="ticker-track">
         <Row />
         <Row hidden />
