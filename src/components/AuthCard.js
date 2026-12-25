@@ -1,15 +1,15 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { LogIn, UserPlus } from "lucide-react";
-import { getFirebaseAuth } from "@/lib/firebase/client";
+import { auth } from "@/lib/firebase/client";
 import { ROLE_LABELS, SIGNUP_ROLE_VALUES } from "@/lib/auth/constants";
 import { ROLE_META } from "./roleMeta";
 
 const input =
-  "w-full rounded-md border border-[var(--line)] bg-white px-3 py-2 text-base focus:border-[var(--ink-soft)]";
+  "w-full rounded-md border border-(--line) bg-white px-3 py-2 text-base focus:border-(--ink-soft)";
 
 const FIELD_ERRORS = {
   fullName: "পুরো নাম লিখুন (কমপক্ষে ২ অক্ষর)।",
@@ -33,9 +33,6 @@ function errorText(code, field) {
       return "অনেকবার ভুল চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
     case "auth/network-request-failed":
       return "ইন্টারনেট সংযোগ পরীক্ষা করুন।";
-    case "auth/invalid-api-key":
-    case "firebase/client-missing-config":
-      return "লগইন সেবা সঠিকভাবে কনফিগার করা হয়নি। প্রশাসকের সাথে যোগাযোগ করুন।";
     case "pending-approval":
       return "আপনার অ্যাকাউন্ট এখনো সেন্ট্রাল অ্যাডমিনের অনুমোদনের অপেক্ষায় আছে।";
     case "rejected":
@@ -53,18 +50,13 @@ function errorText(code, field) {
   }
 }
 
-export default function LoginModal() {
+// The login / sign-up form shown on the root page ("/")
+export default function AuthCard() {
   const router = useRouter();
-  const dialogRef = useRef(null);
   const [tab, setTab] = useState("login");
   const [role, setRole] = useState(SIGNUP_ROLE_VALUES[0]);
   const [message, setMessage] = useState(null); // { type: "error" | "success", text }
   const [loading, setLoading] = useState(false);
-
-  function close() {
-    dialogRef.current?.close();
-    setMessage(null);
-  }
 
   function switchTab(next) {
     setTab(next);
@@ -80,7 +72,6 @@ export default function LoginModal() {
     setMessage(null);
 
     try {
-      const auth = getFirebaseAuth();
       // 1. Sign in with Firebase in the browser
       const cred = await signInWithEmailAndPassword(
         auth,
@@ -104,7 +95,6 @@ export default function LoginModal() {
       }
 
       form.reset();
-      close();
       router.push(`/dashboard/${body.role}`);
       router.refresh();
     } catch (err) {
@@ -150,27 +140,22 @@ export default function LoginModal() {
 
   const tabCls = (active) =>
     `flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-semibold ${
-      active ? "bg-white shadow-sm" : "text-[var(--stone)] hover:text-[var(--ink)]"
+      active ? "bg-white shadow-sm" : "text-(--stone) hover:text-(--ink)"
     }`;
 
   const primaryBtn =
-    "w-full rounded-md bg-[var(--saffron)] px-4 py-3 font-semibold text-[var(--ink)] hover:bg-[#ffb040] disabled:opacity-60";
+    "w-full rounded-md bg-(--saffron) px-4 py-3 font-semibold text-(--ink) hover:bg-[#ffb040] disabled:opacity-60";
 
   return (
-    <dialog
-      id="login-dialog"
-      ref={dialogRef}
-      className="m-auto max-h-[92vh] w-[min(94vw,34rem)] overflow-y-auto rounded-lg bg-[var(--conch)] p-0 text-[var(--ink)] backdrop:bg-black/60"
-      onClick={(e) => e.target === e.currentTarget && close()}
-    >
-      <div className="bg-[var(--ink)] px-6 py-5 text-center text-white">
+    <div className="w-full overflow-hidden rounded-lg bg-(--conch) text-(--ink) shadow-2xl">
+      <div className="bg-(--ink) px-6 py-5 text-center text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/ISKCON_Logo.png" alt="ইসকন" className="mx-auto h-14 w-14 object-contain" />
-        <h2 className="font-display mt-2 text-xl font-bold">কেন্দ্রীয় অপারেটিং সিস্টেম</h2>
+        <h1 className="font-display mt-2 text-xl font-bold sm:text-2xl">ইসকন বাংলাদেশ কেন্দ্রীয় অপারেটিং সিস্টেম</h1>
       </div>
 
       <div className="space-y-4 p-6">
-        <div role="tablist" className="flex gap-1 rounded-lg bg-[var(--line)]/60 p-1">
+        <div role="tablist" className="flex gap-1 rounded-lg bg-(--line)/60 p-1">
           <button type="button" role="tab" aria-selected={tab === "login"} onClick={() => switchTab("login")} className={tabCls(tab === "login")}>
             <LogIn size={16} aria-hidden="true" /> লগইন
           </button>
@@ -184,8 +169,8 @@ export default function LoginModal() {
             role={message.type === "error" ? "alert" : "status"}
             className={`rounded-md px-3 py-2 text-sm ${
               message.type === "error"
-                ? "bg-[var(--lotus)]/10 text-[var(--lotus)]"
-                : "bg-[var(--ink)]/10 text-[var(--ink)]"
+                ? "bg-(--lotus)/10 text-(--lotus)"
+                : "bg-(--ink)/10 text-(--ink)"
             }`}
           >
             {message.text}
@@ -223,7 +208,7 @@ export default function LoginModal() {
                         onChange={() => setRole(value)}
                         className="peer sr-only"
                       />
-                      <span className="flex h-full flex-col items-center gap-1 rounded-lg border-2 border-[var(--line)] bg-white px-1 py-2 text-center text-xs font-medium peer-checked:border-[var(--saffron)] peer-checked:bg-[var(--saffron)]/10 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[var(--saffron-deep)]">
+                      <span className="flex h-full flex-col items-center gap-1 rounded-lg border-2 border-(--line) bg-white px-1 py-2 text-center text-xs font-medium peer-checked:border-(--saffron) peer-checked:bg-(--saffron)/10 peer-focus-visible:outline-2 peer-focus-visible:outline-(--saffron-deep)">
                         <span className="flex h-9 w-9 items-center justify-center rounded-md text-white" style={{ background: color }}>
                           <Icon size={20} aria-hidden="true" />
                         </span>
@@ -264,14 +249,10 @@ export default function LoginModal() {
             <button type="submit" disabled={loading} className={primaryBtn}>
               {loading ? "অপেক্ষা করুন..." : "সাইন আপ করুন"}
             </button>
-            <p className="text-center text-xs text-[var(--stone)]">সাইন আপের পর সেন্ট্রাল অ্যাডমিনের অনুমোদন লাগবে</p>
+            <p className="text-center text-xs text-(--stone)">সাইন আপের পর সেন্ট্রাল অ্যাডমিনের অনুমোদন লাগবে</p>
           </form>
         )}
-
-        <button type="button" onClick={close} className="w-full rounded-md border border-[var(--line)] px-4 py-2 text-sm hover:bg-white">
-          বন্ধ করুন
-        </button>
       </div>
-    </dialog>
+    </div>
   );
 }

@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { requireSession } from "@/lib/auth/session";
 import { ROLE_LABELS } from "@/lib/auth/constants";
 import LogoutButton from "@/components/LogoutButton";
@@ -20,7 +19,6 @@ async function DashboardHeader() {
           <p className="truncate text-xs text-[var(--stone)]">{session.email}</p>
         </div>
         <div className="ml-auto flex items-center gap-3">
-          <Link href="/?public=1" className="text-sm hover:text-[var(--saffron-deep)]">পাবলিক সাইট</Link>
           <LogoutButton />
         </div>
       </div>

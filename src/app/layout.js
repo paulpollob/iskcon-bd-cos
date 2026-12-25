@@ -16,7 +16,7 @@ const serifBn = Noto_Serif_Bengali({
 });
 
 export const metadata = {
-  title: "ইসকন বাংলাদেশ কেন্দ্রীয় অপারেটিং সিস্টেম",
+  title: "ইসকন বাংলাদেশ কেন্দ্রীয় অপারেশনাল সিস্টেম (ISKCON-OS)",
   description:
     "মন্ত্রণালয়, টেম্পল ও কেন্দ্রীয় পর্ষদের সব যাচাইকৃত তথ্য — এক ঠিকানায়।",
   icons: { icon: "/ISKCON_Logo.png", apple: "/ISKCON_Logo.png" },

@@ -27,13 +27,13 @@ export const getSession = cache(async () => {
 
 export async function requireSession() {
   const session = await getSession();
-  if (!session) redirect("/");
+  if (!session) redirect("/login");
   return session;
 }
 
 // Use at the top of any page or Server Action that only one role may use.
 export async function requireRole(role) {
   const session = await requireSession();
-  if (session.role !== role) redirect(`/dashboard/${session.role}`);
+  if (session.role !== role) redirect("/");
   return session;
 }
